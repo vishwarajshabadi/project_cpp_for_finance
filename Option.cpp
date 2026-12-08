@@ -10,3 +10,20 @@ double Option::getExpiry() const {
     return _expiry;
 }
 
+// Partie III : version par defaut, pour les options europeennes : h(S_tm)
+double Option::payoffPath(const std::vector<double>& path) const {
+    if (path.empty())
+        throw std::invalid_argument("Option::payoffPath : trajectoire vide");
+    return payoff(path.back());
+}
+
+// Partie III
+bool Option::isAsianOption() const {
+    return false;
+}
+
+// Partie IV
+bool Option::isAmericanOption() const {
+    return false;
+}
+
