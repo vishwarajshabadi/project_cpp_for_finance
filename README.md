@@ -7,6 +7,7 @@ C++ for Finance (2026) — Option pricing library implementing **Part I** (Black
 - Dan Cohen-Scali
 - Thomas Fornelli
 - Victor Chauveau
+- Pierre-Lormel Riche
 - Vishwaraj Shabadi
 
 ## Project Structure
