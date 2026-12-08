@@ -96,8 +96,8 @@ public:
                 std::string branches(decalage + (n + 1) * largeurCase, ' ');
                 for (int i = 0; i <= n; ++i) {
                     int debutCase = decalage + i * largeurCase;
-                    branches[debutCase + 1] = '/';    // vers le noeud du bas (i)
-                    branches[debutCase + 5] = '\\';   // vers le noeud du haut (i+1)
+                    branches[debutCase - 2] = '/';  // vers le noeud du bas (i)
+                    branches[debutCase + 2] = '\\'; // vers le noeud du haut (i+1)
                 }
                 std::cout << branches << "\n";
             }
