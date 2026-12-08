@@ -74,8 +74,9 @@ double BlackScholesPricer::delta() const {
     const double d1 = (std::log(S / K) + (r + 0.5 * sigma * sigma) * T) / (sigma * std::sqrt(T));
 
     if (_digital) {
-        // Delta d'une option digitale : e^{-rT} phi(d1) / (S sigma sqrt(T)).
-        const double delta_call = std::exp(-r * T) * norm_pdf(d1) / (S * sigma * std::sqrt(T));
+        // Delta d'une option digitale : e^{-rT} phi(d2) / (S sigma sqrt(T)).
+        const double d2 = d1 - sigma * std::sqrt(T);
+        const double delta_call = std::exp(-r * T) * norm_pdf(d2) / (S * sigma * std::sqrt(T));
         if (_option->GetOptionType() == optionType::call) {
             return delta_call;
         }
