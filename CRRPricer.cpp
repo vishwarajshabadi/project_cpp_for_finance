@@ -44,7 +44,7 @@ CRRPricer::CRRPricer(Option* option, int depth, double asset_price,
     _up(up), _down(down), _interest_rate(interest_rate),
     _tree(depth), _computed(false) {
     if (!option)          throw std::invalid_argument("CRRPricer : option nulle");
-    // Partie III : une option asiatique depend de tout le chemin, pas seulement du noeud
+    // Partie III : une option asiatique depend de tout le chemin, pas seulement du noeud => donner une asiat a crrpricer leve excepetion plutot que prix faux 
     if (option->isAsianOption())
         throw std::invalid_argument("CRRPricer : une option asiatique ne peut pas etre pricee dans un arbre recombinant");
     if (depth < 0)        throw std::invalid_argument("CRRPricer : depth doit etre >= 0");
@@ -99,11 +99,11 @@ void CRRPricer::compute() {
         return;
     }
 
-    // À l'échéance N : H(N, i) = h(S(N, i))
+    // Ã€ l'Ã©chÃ©ance N : H(N, i) = h(S(N, i))
     for (int i = 0; i <= _depth; ++i)
         _tree.setNode(_depth, i, _option->payoff(stockPrice(_depth, i)));
 
-    // Récurrence arrière : H(n, i) = [q H(n+1, i+1) + (1-q) H(n+1, i)] / (1+R)
+    // RÃ©currence arriÃ¨re : H(n, i) = [q H(n+1, i+1) + (1-q) H(n+1, i)] / (1+R)
     for (int n = _depth - 1; n >= 0; --n)
         for (int i = 0; i <= n; ++i)
             _tree.setNode(n, i, (q * _tree.getNode(n + 1, i + 1)
@@ -135,9 +135,9 @@ double CRRPricer::operator()(bool closed_form) {
     if (_option->isAmericanOption())
         throw std::logic_error("CRRPricer : pas de formule fermee pour une option americaine");
 
-    // Formule fermée : H(0,0) = 1/(1+R)^N * somme_i C(N,i) q^i (1-q)^(N-i) h(S(N,i))
-    // C(N,i) q^i (1-q)^(N-i) est calculé via les logarithmes (lgamma) pour éviter
-    // le dépassement de capacité de N! quand N est grand.
+    // Formule fermÃ©e : H(0,0) = 1/(1+R)^N * somme_i C(N,i) q^i (1-q)^(N-i) h(S(N,i))
+    // C(N,i) q^i (1-q)^(N-i) est calculÃ© via les logarithmes (lgamma) pour Ã©viter
+    // le dÃ©passement de capacitÃ© de N! quand N est grand.
     const double q = riskNeutralProbability();
     const int N = _depth;
     double somme = 0.0;
