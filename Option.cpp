@@ -10,7 +10,7 @@ double Option::getExpiry() const {
     return _expiry;
 }
 
-// Partie III : version par defaut, pour les options europeennes : h(S_tm)
+// Partie III : version par defaut (renvoie payoff dernier prix): options europeennes : h(S_tm)
 double Option::payoffPath(const std::vector<double>& path) const {
     if (path.empty())
         throw std::invalid_argument("Option::payoffPath : trajectoire vide");
