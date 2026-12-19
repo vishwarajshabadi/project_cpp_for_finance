@@ -47,10 +47,6 @@ public:
         }
     }
 
-    int getDepth() const {
-        return _depth;
-    }
-
     void setNode(int n, int i, T value) {
         checkIndices(n, i);
         _tree[n][i] = value;

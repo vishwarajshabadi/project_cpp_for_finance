@@ -13,10 +13,8 @@ public:
 
     const std::vector<double>& getTimeSteps() const;
 
-    // h(S_t1, ..., S_tm) = payoff((S_t1 + ... + S_tm) / m) : on applique payoff a la moyenne des prix 
-    // L'énoncé demande que cette méthode ne soit pas virtuelle. En C++, une méthode qui
-    // redéfinit une méthode virtuelle l'est forcément ; « final » interdit donc aux classes
-    // dérivées (AsianCallOption, AsianPutOption) de la redéfinir à nouveau.
+    // h(S_t1, ..., S_tm) = payoff((S_t1 + ... + S_tm) / m)
+    // final interdit aux classes derivees de redefinir payoffPath
     double payoffPath(const std::vector<double>& path) const override final;
 
     bool isAsianOption() const override;

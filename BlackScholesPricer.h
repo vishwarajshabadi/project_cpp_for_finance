@@ -1,6 +1,9 @@
 #ifndef BLACKSCHOLESPRICER_H
 #define BLACKSCHOLESPRICER_H
 
+#include <cmath>
+#include <math.h>
+
 #include "EuropeanOption.h"
 
 class EuropeanDigitalOption;   // surcharge pour les options digitales (Part II, q. 3)

@@ -26,6 +26,9 @@ BlackScholesPricer::BlackScholesPricer(EuropeanVanillaOption* option,
       _interest_rate(interest_rate),
       _volatility(volatility),
       _digital(false) {
+    if (option == nullptr) {
+        throw std::invalid_argument("option must not be null");
+    }
     if (asset_price <= 0 || volatility <= 0) {
         throw std::invalid_argument("asset price and volatility must be positive");
     }

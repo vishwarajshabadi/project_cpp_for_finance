@@ -88,19 +88,13 @@ std::vector<double> BlackScholesMCPricer::confidenceInterval() const {
     if (_nbPaths == 0)
         throw std::logic_error("BlackScholesMCPricer: confidence interval undefined, call generate() first");
 
-    // L'IC à 95 % vient du théorème central limite, qui ne vaut que pour un grand nombre de
-    // trajectoires. Avec peu de trajectoires, l'écart-type empirique ne mesure pas l'erreur :
-    // si les 10 premiers payoffs sont tous égaux (tous nuls pour un call, tous égaux à 1 pour
-    // une digitale), il est nul, l'IC a une largeur nulle et une boucle « generate(10) jusqu'à
-    // IC < 0.01 » (test2.cpp) s'arrête à 10 trajectoires sur un prix faux (environ une
-    // exécution de test2 sur 16). En dessous du seuil, la précision est inconnue : l'IC renvoyé
-    // est ]-inf, +inf[. Avec 100 trajectoires, ce risque tombe à environ 5e-16 par option.
+    // Sous un nombre minimum de trajectoires, on evite un arret premature si la variance empirique est nulle
     if (_nbPaths < minPathsForInterval) {
         const double infinity = std::numeric_limits<double>::infinity();
         return {-infinity, infinity};
     }
     const double n = static_cast<double>(_nbPaths);
-    const double variance = _sumSquaredDeviations / (n - 1.0);   // variance empirique sans biais
-    const double halfWidth = 1.96 * std::sqrt(variance / n);     // 1.96 = quantile à 97,5 % de N(0, 1)
+    const double variance = _sumSquaredDeviations / (n - 1.0);
+    const double halfWidth = 1.96 * std::sqrt(variance / n);
     return {_mean - halfWidth, _mean + halfWidth};
 }

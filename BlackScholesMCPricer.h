@@ -1,28 +1,21 @@
 #pragma once
 
-// <cmath> et <math.h> : comme dans les autres pricers, un main de notation qui appelle exp()
-// ou sqrt() sans inclure <cmath> compile quand même (tests/test1.cpp le fait).
-// <cmath> déclare std::exp ; <math.h> garantit aussi ::exp, utilisé sans std::.
 #include <cmath>
 #include <math.h>
 #include <vector>
 
 #include "Option.h"
 
-// Pricer Monte-Carlo dans le modèle de Black-Scholes (partie III).
-// Le prix H0 = e^{-rT} E[h(S_t1, ..., S_tm)] est estimé par la moyenne des payoffs
-// actualisés de trajectoires simulées. Chaque appel à generate() met à jour la moyenne
-// et la variance sans stocker aucune trajectoire (algorithme de Welford).
+// Pricer Monte-Carlo dans le modele de Black-Scholes (partie III)
 class BlackScholesMCPricer {
 public:
     BlackScholesMCPricer(Option* option, double initial_price,
                          double interest_rate, double volatility);
 
-    long long getNbPaths() const;                     // trajectoires simulées depuis le début
-    void generate(int nb_paths);                      // simule nb_paths trajectoires de plus
-    double operator()() const;                        // estimation courante du prix
-    std::vector<double> confidenceInterval() const;   // IC à 95 % : {borne inf, borne sup},
-                                                      // ]-inf, +inf[ sous 100 trajectoires
+    long long getNbPaths() const;
+    void generate(int nb_paths);
+    double operator()() const;
+    std::vector<double> confidenceInterval() const;
 
 private:
     Option* _option;
