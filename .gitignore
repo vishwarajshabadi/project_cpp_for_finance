@@ -3,4 +3,8 @@ cmake-build-*/
 build/
 .idea/
 *.zip
+*.o
+*.exe
 test1
+test2
+test3
